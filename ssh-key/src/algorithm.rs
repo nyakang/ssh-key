@@ -111,6 +111,9 @@ const SSH_MLDSA87_P384: &str = "ssh-mldsa87-p384";
 #[derive(Clone, Debug, Default, Eq, Hash, PartialEq, PartialOrd, Ord)]
 #[non_exhaustive]
 pub enum Algorithm {
+    /// SM2 with SM3, using the openEuler SSH encoding.
+    Sm2,
+
     /// Digital Signature Algorithm
     Dsa,
 
@@ -238,6 +241,7 @@ impl Algorithm {
     #[must_use]
     pub fn as_str(&self) -> &str {
         match self {
+            Algorithm::Sm2 => "sm2",
             Algorithm::Dsa => SSH_DSA,
             Algorithm::Ecdsa { curve } => match curve {
                 EcdsaCurve::NistP256 => ECDSA_SHA2_P256,
@@ -272,6 +276,7 @@ impl Algorithm {
     #[must_use]
     pub fn to_certificate_type(&self) -> String {
         match self {
+            Algorithm::Sm2 => "sm2-cert",
             Algorithm::Dsa => CERT_DSA,
             Algorithm::Ecdsa { curve } => match curve {
                 EcdsaCurve::NistP256 => CERT_ECDSA_SHA2_P256,
@@ -361,6 +366,7 @@ impl str::FromStr for Algorithm {
 
     fn from_str(id: &str) -> core::result::Result<Self, LabelError> {
         match id {
+            "sm2" => Ok(Algorithm::Sm2),
             SSH_DSA => Ok(Algorithm::Dsa),
             ECDSA_SHA2_P256 => Ok(Algorithm::Ecdsa {
                 curve: EcdsaCurve::NistP256,
