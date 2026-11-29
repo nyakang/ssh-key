@@ -534,6 +534,9 @@ impl Certificate {
             None => Algorithm::new_certificate(&String::decode(reader)?)?,
         };
 
+        if algorithm == Algorithm::Sm2 {
+            return Err(algorithm.unsupported_error());
+        }
         Ok(Self {
             nonce: Vec::decode(reader)?,
             public_key: KeyData::decode_as(reader, algorithm.clone())?,
@@ -589,7 +592,7 @@ fn decode_signature_key(reader: &mut Decoder<impl Reader>) -> Result<KeyData> {
     reader.read_prefixed(|reader| {
         let algorithm = Algorithm::decode(reader)?;
 
-        if Algorithm::new_certificate(algorithm.as_str()).is_ok() {
+        if algorithm == Algorithm::Sm2 || Algorithm::new_certificate(algorithm.as_str()).is_ok() {
             return Err(Field::SignatureKey.invalid_error());
         }
 
