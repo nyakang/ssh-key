@@ -1,5 +1,19 @@
 # NyaTerm SSH key fork
 
+## Upstream synchronization (2026-12-13)
+
+Branch: `nyaterm`. Base: `RustCrypto/SSH@665e6e96d43032b3e35e44d2633c97ebaf76f473`.
+Previous tip `247bb1c34740be552e98482c9eb33c7191718125` retained at `backup/nyaterm-20261213`.
+
+Port the SM2 patch to the published ssh-key 0.7.0 and ssh-encoding 0.4
+Decoder interface. Preserve validation of private scalars, key pairs and
+the rejection of SM2 certificate subjects and signing authorities.
+
+Linux x86_64, Rust 1.100.1: cargo test -p ssh-key --all-features passed,
+including the SM2 fixtures, encrypted key round trip and malformed inputs.
+
+## Previous notes
+
 - Upstream: https://github.com/RustCrypto/SSH
 - Base: `9a7a73baf33d83dd3d8b8b862c417a04c1e613eb` (published ssh-key 0.7.0-rc.12).
 - Fork: https://github.com/nyakang/ssh-key, branch `nyaterm`.
