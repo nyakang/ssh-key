@@ -1,5 +1,17 @@
 # NyaTerm SSH key fork
 
+## Upstream synchronization (2026-12-20, ssh-key)
+
+Rebased the nyaterm patches onto RustCrypto/SSH@35d3878d02ebf7818f85acc05130ccdf32c8e641.
+The previous tip 7d6fba6714fe8ad6e0109d5843a79fbd80b5b467 is preserved at backup/nyaterm-20261220-7d6fba67.
+
+Retain SM2 keys and signature handling on ssh-key 0.7.0 with ssh-encoding
+0.4.2 and the upstream file-permission and composite-key fixes.
+
+Linux x86_64, Rust 1.100.1. All ssh-key tests with all features passed,
+including SM2 integration and documentation tests. Workspace formatting
+and ssh-key all-feature, all-target Clippy passed with existing warnings.
+
 ## Upstream synchronization (2026-12-13)
 
 Branch: `nyaterm`. Base: `RustCrypto/SSH@665e6e96d43032b3e35e44d2633c97ebaf76f473`.
