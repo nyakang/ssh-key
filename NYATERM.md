@@ -51,8 +51,8 @@ Windows/macOS and other GM profiles were not exercised.
 
 ## 2026-12-26 upstream synchronization
 
-Branch  follows upstream .
-Previous head  is retained at .
+Branch nyaterm follows upstream 34e2b5557e5765a028669b74a6c9701edbdf4241.
+Previous head 525d856d6259af253a35f0c66af7a72a73106a68 is retained at backup/nyaterm-sync-20261226-525d856d6259.
 
 Use the stable ssh-key 0.7.1 release and retain the optional SM2 key and signature support.
 
