@@ -48,3 +48,12 @@ invalid points/scalars/mpints, mismatched pairs and unsupported certificates.
 Library Clippy checked. Application interop successfully authenticated against
 openEuler openssh 9.3p2-11.oe2403 using plaintext and encrypted SM2 keys.
 Windows/macOS and other GM profiles were not exercised.
+
+## 2026-12-26 upstream synchronization
+
+Branch  follows upstream .
+Previous head  is retained at .
+
+Use the stable ssh-key 0.7.1 release and retain the optional SM2 key and signature support.
+
+Validation on Linux x86_64 with Rust 1.100.1. All-feature ssh-key tests (254 passed), library Clippy and workspace formatting passed.
